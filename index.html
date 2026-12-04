@@ -23,6 +23,8 @@ body{margin:0;background:#FFFFFF;color:var(--ink);font-family:var(--font);font-s
 ::selection{background:var(--lime);color:var(--ink)}
 h1,h2,h3{margin:0;font-weight:600;line-height:1.04;letter-spacing:-.032em;text-wrap:balance}
 p{margin:0;max-width:62ch}
+p,li,blockquote{text-wrap:pretty}
+h2,h3,.lede,.callout-t,.feature-line{text-wrap:balance}
 a{color:inherit}
 button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid currentColor;outline-offset:3px}
@@ -216,7 +218,7 @@ a.feature:hover .ph,a.feature:focus-visible .ph{--z:1.02}
 .list li:last-child{border-bottom:1px solid var(--zrule)}
 .list .t{font-size:clamp(1.25rem, 1rem + .8vw, 1.75rem);font-weight:600;letter-spacing:-.02em;transition:transform .6s var(--ease)}
 .list .c{color:var(--zmuted)}
-@media (max-width:799px){.list .c,.list .s{grid-column:2}}
+@media (max-width:799px){.list li{grid-template-columns:3rem minmax(0,1fr) auto}.list .t{grid-column:2 / -1}.list .c{grid-column:2}.list .s{grid-column:3;justify-self:end}}
 .list li:hover .t{transform:translateX(.5rem)}
 .preview{position:fixed;left:0;top:0;width:280px;aspect-ratio:4/3;pointer-events:none;z-index:80;opacity:0;transform:translate(-50%,-50%) scale(.85);transition:opacity .35s var(--ease),transform .5s var(--ease)}
 .preview.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
@@ -257,7 +259,7 @@ a.feature:hover .ph,a.feature:focus-visible .ph{--z:1.02}
 .exp .p{color:var(--zmuted)}
 .exp .r{display:block;color:var(--ink)}
 .exp .rd{display:grid;gap:.5rem}
-.exp .d{color:var(--zmuted);font-size:1rem;line-height:1.5}
+.exp .d{color:var(--zmuted);font-size:1.125rem;line-height:1.5;max-width:34em}
 .exp .y{color:var(--zmuted);white-space:nowrap}
 @media (max-width:799px){.exp .y{margin-top:.4rem}}
 .cv-row{padding:clamp(2.5rem, 6vw, 4rem) var(--gutter) 0}
@@ -319,6 +321,10 @@ a.feature:hover .ph,a.feature:focus-visible .ph{--z:1.02}
 .sections{display:grid;gap:clamp(4.5rem, 10vw, 8rem);min-width:0}
 .sec{display:grid;gap:1.5rem;scroll-margin-top:6rem}
 .sec .k{color:var(--wine)}
+.sec > p:not(.say),.sec > .rows:not(.compact),.sec > ul.plain,.ui-note p{max-width:34em}
+.sec > .k + h2{margin-top:-.75rem}
+.sec > h2 + *{margin-top:.5rem}
+.sec > .cols + .cols{margin-top:1.5rem}
 .sec p + figure{margin-top:-.5rem}
 .sec figure + p{margin-top:clamp(1.5rem, 4vw, 3rem)}
 .sec h2{font-size:clamp(2rem, 1.4rem + 2.4vw, 3.5rem);line-height:1;letter-spacing:-.04em}
@@ -332,12 +338,13 @@ a.feature:hover .ph,a.feature:focus-visible .ph{--z:1.02}
 .cols p{color:var(--zmuted)}
 .cols .n{font-family:var(--mono);font-size:.875rem;color:var(--zmuted)}
 .cols.flat{gap:2.5rem 3rem}
+.cols,.cols.flat,.quotes{column-gap:2.5rem}
 .cols.flat > div{border-top:0;padding-top:0}
 .say{font-size:clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem);line-height:1.12;letter-spacing:-.03em;font-weight:400;max-width:26ch}
 .say{margin-top:clamp(.75rem, 2vw, 1.5rem)}
 .say .mk em{position:relative}
 .say .mk{background:var(--lime);padding:0 .08em .04em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.say em{font-style:normal;font-weight:600;text-decoration:underline;text-decoration-thickness:.08em;text-underline-offset:.12em}
+.say em{font-style:normal;font-weight:600}
 figure{margin:0}
 figure .ph{aspect-ratio:16/9}
 /* Imagen real: mismo lugar que el marcador, sin recortes en 16:9 */
@@ -356,12 +363,14 @@ figure .pic{aspect-ratio:16/9}
 .callout-t{font-size:clamp(1.75rem, 1.3rem + 1.8vw, 3rem);line-height:1;letter-spacing:-.04em}
 .callout .cols{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));margin-top:.5rem}
 .callout .cols p{color:#5E5E5E}
+@media (min-width:600px){.callout .cols:not(.c5){grid-template-columns:repeat(2,minmax(0,1fr))}}
 .callout .say{color:var(--ink);margin-top:.25rem}
 /* Caso 2: cinco conclusiones, 3 arriba y 2 abajo (mitad y mitad) */
-@media (min-width:900px){.callout .cols.c5{grid-template-columns:repeat(6,minmax(0,1fr))}.callout .cols.c5 > div{grid-column:span 2}}
-.callout.plain{--callout-bg:transparent;padding-inline:0}
-.callout.plain .say{margin-top:clamp(1rem, 2.5vw, 1.75rem)}
-.callout.plain .cols{margin-top:clamp(1.5rem, 4vw, 3rem)}
+@media (min-width:600px){.callout .cols.c5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1200px){.callout .cols.c5{grid-template-columns:repeat(6,minmax(0,1fr))}.callout .cols.c5 > div{grid-column:span 2}}
+.callout.bare{--callout-bg:transparent;padding-inline:0;margin-top:clamp(1.5rem, 4vw, 3rem)}
+.callout.bare .say{margin-top:.5rem}
+.callout.bare .cols{margin-top:clamp(.75rem, 2vw, 1.5rem)}
 .callout h4{margin:0;font-size:1.25rem;font-weight:600;letter-spacing:-.025em;line-height:1.15}
 figcaption{color:var(--zmuted);margin-top:.75rem;font-size:1rem}
 .chips{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;padding:0;margin:0}
@@ -372,7 +381,7 @@ figcaption{color:var(--zmuted);margin-top:.75rem;font-size:1rem}
 .shot{display:block;width:100%;height:auto}
 /* El último renglón del texto queda a la altura del borde inferior de los celulares (sin la sombra) */
 @media (min-width:900px){.stage.end{align-items:end}.stage.end .stage-text{padding-bottom:var(--below,0)}}
-.rows.compact li{grid-template-columns:2rem minmax(0,1fr);gap:.5rem;padding:.2rem 0;border:0;font-size:1rem;line-height:1.45}
+.rows.compact li{grid-template-columns:2rem minmax(0,1fr);gap:.5rem;padding:.2rem 0;border:0;font-size:1.125rem;line-height:1.45}
 .rows.compact li:last-child{border-bottom:0}
 .rows.compact li::before{font-size:.8125rem;padding-top:.15rem}
 .ui-note{display:grid;gap:.6rem;margin-top:clamp(1.5rem, 4vw, 3rem)}
@@ -586,7 +595,7 @@ const SEC_SUCURSAL = [
         <blockquote><p>«Me pedía modificar dirección, cuando yo pedí retiro en sucursal.»</p><cite class="mono">NPS 3</cite></blockquote>
         <blockquote><p>«No se podía cambiar la sucursal de retiro. Tuve que cancelar la compra.»</p><cite class="mono">NPS 6</cite></blockquote>
       </div>
-      <div class="callout plain">
+      <div class="callout bare">
         <span class="k mono">Conclusiones</span>
         <h3 class="callout-t">El mapa no era el primer paso</h3>
         <p class="say"><span class="mk">El problema principal no era la falta de un mapa dinámico, sino <em>no poder encontrar ni entender</em> qué sucursal elegir.</span></p>
