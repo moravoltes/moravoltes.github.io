@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#0A0A0A; --lime:#D0FB80; --wine:#941248;
+  --ink:#0A0A0A; --lime:#D0FB80; --wine:#941248; --cel:#C8F6F5;
   --font:"Geist", "Helvetica Neue", Arial, sans-serif;
   --mono:"Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --gutter:clamp(1rem, 2.4vw, 2rem);
@@ -119,6 +119,9 @@ main{display:block;outline:none}
 .hero-intro{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1rem 2rem}
 .hero-intro p{max-width:34ch}
 .hero-copy{display:grid;gap:.85rem}
+.hero-intro .acc{align-self:end}
+@media (max-width:899px){.hero-intro{row-gap:1.75rem}}
+@media (min-width:900px){.hero-intro{position:relative}.hero-intro p{max-width:calc(clamp(4.5rem, 13vw, 12.5rem) * 2.83)}.hero-intro .acc{position:absolute;bottom:0;left:calc(150% + var(--gutter))}}
 .hero-loc{font-family:var(--mono);font-size:.8125rem;letter-spacing:.06em;text-transform:uppercase;color:var(--zmuted)}
 .hero-intro a{font-family:var(--mono);font-size:.875rem}
 .portrait{position:relative;min-height:clamp(26rem, 60svh, 60rem);clip-path:inset(0 0 0 0);transition:clip-path 1.5s var(--ease) .15s}
@@ -139,7 +142,8 @@ main{display:block;outline:none}
 .statement{padding:clamp(3rem, 9vw, 7rem) var(--gutter) clamp(2.5rem, 6vw, 5rem)}
 @media (max-width:899px){.statement{padding-top:clamp(6rem, 14svh, 8rem)}}
 .statement p{font-size:clamp(1.75rem, 1.1rem + 2.6vw, 3.6rem);font-weight:600;line-height:1.08;letter-spacing:-.03em;max-width:28ch}
-.statement .w{transition:color .35s linear}
+.statement .w{background:linear-gradient(var(--lime),var(--lime)) no-repeat 0 100%/0% 86%;padding-bottom:.04em;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:color .35s linear,background-size .35s var(--ease)}
+.statement .w.on{background-size:100% 86%}
 .js-motion .statement .w{color:var(--zreveal)}
 .js-motion .statement .w.on{color:var(--zfg)}
 
@@ -148,8 +152,9 @@ main{display:block;outline:none}
 .label-row h2{font-size:1rem;letter-spacing:0;font-weight:600}
 .z-work{padding-top:4rem}
 .z-more,.z-exp{padding:clamp(3.5rem, 8vw, 6rem) 0}
+.z-exp{--zbg:var(--cel);--zrule:#9CCFCD;--zmuted:#4A4A48}
 .feature{--ts:clamp(2.4rem, 1.4rem + 4.2vw, 5.5rem);--numw:calc(var(--ts) * .57 * 1.55);display:block;text-decoration:none;color:inherit;padding:0 var(--gutter);padding-bottom:clamp(3.5rem, 8vw, 7rem)}
-.feature-head{display:grid;gap:.85rem;padding:clamp(1.5rem, 2.4vw, 2rem) 0 1.25rem;border-top:2px solid var(--zline)}
+.feature-head{display:grid;gap:.85rem;padding:clamp(1.5rem, 2.4vw, 2rem) 0 1.25rem;border-top:1px solid #A3A3A3}
 .feature-sub{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem 2rem;padding-left:var(--numw)}
 @media (max-width:899px){.feature-sub{flex-direction:column;align-items:flex-start}}
 .feature-meta{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;color:var(--zmuted)}
@@ -219,6 +224,7 @@ a.feature:hover .ph,a.feature:focus-visible .ph{--z:1.02}
 
 /* Banner de diseño gráfico: acceso a Behance, distinto del listado UX.
    Referencia: texto blanco sobre franjas rojas que cruzan hacia una foto en blanco y negro con grano */
+.z-graphic[hidden]{display:none}
 .z-graphic{--zbg:#F2F2F0;--gred:var(--wine);padding:0;margin-top:clamp(2rem, 5vw, 4rem)}
 .gbanner{position:relative;display:grid;grid-template-columns:1fr;text-decoration:none;color:var(--ink,#0A0A0A);overflow:hidden;isolation:isolate}
 .gbanner::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.35;mix-blend-mode:multiply;
@@ -313,6 +319,8 @@ a.feature:hover .ph,a.feature:focus-visible .ph{--z:1.02}
 .sections{display:grid;gap:clamp(4.5rem, 10vw, 8rem);min-width:0}
 .sec{display:grid;gap:1.5rem;scroll-margin-top:6rem}
 .sec .k{color:var(--wine)}
+.sec p + figure{margin-top:-.5rem}
+.sec figure + p{margin-top:clamp(1.5rem, 4vw, 3rem)}
 .sec h2{font-size:clamp(2rem, 1.4rem + 2.4vw, 3.5rem);line-height:1;letter-spacing:-.04em}
 .rows{list-style:none;margin:0;padding:0;counter-reset:r}
 .rows li{counter-increment:r;display:grid;grid-template-columns:3rem minmax(0,1fr);gap:1rem;padding:1rem 0;border-top:1px solid var(--zrule)}
@@ -325,8 +333,11 @@ a.feature:hover .ph,a.feature:focus-visible .ph{--z:1.02}
 .cols .n{font-family:var(--mono);font-size:.875rem;color:var(--zmuted)}
 .cols.flat{gap:2.5rem 3rem}
 .cols.flat > div{border-top:0;padding-top:0}
-.say{font-size:clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem);line-height:1.12;letter-spacing:-.03em;font-weight:600;max-width:26ch}
-.say em{font-style:normal;text-decoration:underline;text-decoration-thickness:.08em;text-underline-offset:.12em}
+.say{font-size:clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem);line-height:1.12;letter-spacing:-.03em;font-weight:400;max-width:26ch}
+.say{margin-top:clamp(.75rem, 2vw, 1.5rem)}
+.say .mk em{position:relative}
+.say .mk{background:var(--lime);padding:0 .08em .04em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.say em{font-style:normal;font-weight:600;text-decoration:underline;text-decoration-thickness:.08em;text-underline-offset:.12em}
 figure{margin:0}
 figure .ph{aspect-ratio:16/9}
 /* Imagen real: mismo lugar que el marcador, sin recortes en 16:9 */
@@ -340,14 +351,17 @@ figure .pic{aspect-ratio:16/9}
 /* Más aire entre la fila de etiquetas y el párrafo, solo donde hay etiquetas */
 .cols .chips{margin-bottom:.6rem}
 /* Bloque destacado dentro de una sección (Conclusiones de Garantía Premium): celeste, textos del sitio */
-.callout{--callout-bg:#A0F4F1;background:var(--callout-bg);color:var(--ink);padding:clamp(2rem, 5vw, 4rem) clamp(1.25rem, 4vw, 3.5rem);display:grid;gap:1.25rem;margin-top:clamp(1.5rem, 4vw, 3rem)}
+.callout{--callout-bg:var(--cel);background:var(--callout-bg);color:var(--ink);padding:clamp(2rem, 5vw, 4rem) clamp(1.25rem, 4vw, 3.5rem);display:grid;gap:1.25rem;margin-top:clamp(1.5rem, 4vw, 3rem)}
 .callout .k{color:#5E5E5E}
 .callout-t{font-size:clamp(1.75rem, 1.3rem + 1.8vw, 3rem);line-height:1;letter-spacing:-.04em}
 .callout .cols{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));margin-top:.5rem}
 .callout .cols p{color:#5E5E5E}
 .callout .say{color:var(--ink);margin-top:.25rem}
 /* Caso 2: cinco conclusiones, 3 arriba y 2 abajo (mitad y mitad) */
-@media (min-width:900px){.callout .cols.c5{grid-template-columns:repeat(6,minmax(0,1fr))}.callout .cols.c5 > div{grid-column:span 2}.callout .cols.c5 > div:nth-child(n+4){grid-column:span 3}}
+@media (min-width:900px){.callout .cols.c5{grid-template-columns:repeat(6,minmax(0,1fr))}.callout .cols.c5 > div{grid-column:span 2}}
+.callout.plain{--callout-bg:transparent;padding-inline:0}
+.callout.plain .say{margin-top:clamp(1rem, 2.5vw, 1.75rem)}
+.callout.plain .cols{margin-top:clamp(1.5rem, 4vw, 3rem)}
 .callout h4{margin:0;font-size:1.25rem;font-weight:600;letter-spacing:-.025em;line-height:1.15}
 figcaption{color:var(--zmuted);margin-top:.75rem;font-size:1rem}
 .chips{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;padding:0;margin:0}
@@ -432,7 +446,7 @@ function ganim(){
   return `<div class="ganim" role="img" aria-label="Pantallas del flujo de Garantía Premium (carrito, modal de garantía y ¿Qué cubre?) en columnas que se desplazan sobre el violeta de Frávega"><div class="ganim-grid">${cols}</div></div>`;
 }
 
-function words(text){ return text.split(' ').map(w=>`<span class="w">${w}</span>`).join(' '); }
+function words(text){ const a=text.split(' '); return a.map((w,i)=>`<span class="w">${w}${i<a.length-1?' ':''}</span>`).join(''); }
 
 function home(){
   const feats = FEATURED.map(f=>{
@@ -468,7 +482,8 @@ function home(){
       ${feats}
       </div><div class="zone z-more"><div class="label-row"><h2>Más proyectos</h2></div>
       <ul class="list" aria-label="Más proyectos">${more}</ul></div>
-      <div class="zone z-graphic">
+      <!-- Módulo de diseño gráfico oculto hasta pulir Behance: quitar «hidden» para volver a mostrarlo -->
+      <div class="zone z-graphic" hidden>
         <a class="gbanner" href="https://www.behance.net/moravoltes" target="_blank" rel="noopener">
           <div class="gbanner-img">${ph('#5E5E5C','#F2F2F0','Pieza de diseño gráfico de Mora, imagen próximamente')}</div>
           <div class="gbanner-text">
@@ -497,7 +512,7 @@ const SEC_GARANTIA = [
     ['problema','El problema','¿Dónde se caía la venta?',`
       <p>El 67,3 % agregaba la garantía al carrito, pero solo el 30,7 % de ellos la terminaba comprando. El dato mostraba dónde se perdía la venta, no por qué. El discovery encontró tres causas encadenadas:</p>
       <ol class="rows"><li>La garantía pasaba desapercibida dentro del carrito.</li><li>No se entendía qué cubría ni cómo se articulaba con la garantía del fabricante.</li><li>Para sumarla había que completar un formulario obligatorio.</li></ol>
-      <p class="say">Resolver solo una <em>no alcanzaba</em> para igualar a la sucursal.</p>`],
+      <p class="say"><span class="mk">Resolver solo una <em>no alcanzaba</em> para igualar a la sucursal.</span></p>`],
     ['hipotesis','Hipótesis','Cuatro hipótesis para equiparar la venta',`
       <div class="cols">
         <div><span class="n">H1</span><p>Simplificar el flujo aumentaría la conversión.</p></div>
@@ -571,10 +586,10 @@ const SEC_SUCURSAL = [
         <blockquote><p>«Me pedía modificar dirección, cuando yo pedí retiro en sucursal.»</p><cite class="mono">NPS 3</cite></blockquote>
         <blockquote><p>«No se podía cambiar la sucursal de retiro. Tuve que cancelar la compra.»</p><cite class="mono">NPS 6</cite></blockquote>
       </div>
-      <div class="callout">
+      <div class="callout plain">
         <span class="k mono">Conclusiones</span>
         <h3 class="callout-t">El mapa no era el primer paso</h3>
-        <p class="say">El problema principal no era la falta de un mapa dinámico, sino <em>no poder encontrar ni entender</em> qué sucursal elegir.</p>
+        <p class="say"><span class="mk">El problema principal no era la falta de un mapa dinámico, sino <em>no poder encontrar ni entender</em> qué sucursal elegir.</span></p>
         <div class="cols flat c5">
           <div><h4>Buscador</h4><p>Encontrar rápido sin recorrer todo el listado. El usuario no tenía otra forma de saber si hay una sucursal cerca.</p></div>
           <div><h4>Mapa navegable</h4><p>Ubicarse y explorar, no solo ilustrar. Los usuarios intentan usarlo.</p></div>
@@ -613,7 +628,7 @@ const SEC_SUCURSAL = [
       <p>También quisimos entender otros comportamientos:</p>
       <ul class="plain"><li>¿Cuánto scrollea el usuario si no ve su sucursal conveniente arriba de todo?</li><li>¿Abandona en el listing o en la página de detalle?</li><li>¿Hace clic en el mapa?</li><li>¿Cuánto tarda en encontrar una sucursal?</li></ul>
       <p>Con esos datos se va a decidir qué evolucionar primero: filtros, geolocalización o mapa dinámico.</p>
-      <p class="say">Cuando la solución viene definida, validar el problema antes de diseñar <em>no demora el proyecto, lo ordena</em>.</p>`]
+      <p class="say"><span class="mk">Cuando la solución viene definida, validar el problema antes de diseñar <em>no demora el proyecto, lo ordena</em>.</span></p>`]
 ];
 
 const CASES = {
@@ -747,9 +762,14 @@ function setup(){
   main.querySelectorAll('[data-scroll]').forEach(a=>a.addEventListener('click',e=>{ e.preventDefault(); const t=document.getElementById(a.dataset.scroll); t.scrollIntoView({behavior:reduce?'auto':'smooth'}); t.focus({preventScroll:true}); }));
   // Índice del caso
   const tb = main.querySelectorAll('.toc button');
-  tb.forEach(b=>b.addEventListener('click',()=>{ const s=document.getElementById('s-'+b.dataset.to); s.scrollIntoView({behavior:reduce?'auto':'smooth'}); const h=s.querySelector('h2'); h.setAttribute('tabindex','-1'); h.focus({preventScroll:true}); }));
+  // Al hacer clic se marca directo el destino y el índice no se actualiza hasta que termina el scroll,
+  // así no se encienden las secciones intermedias.
+  const setCur = id => tb.forEach(b=>b.setAttribute('aria-current', String(b.dataset.to===id)));
+  let tocLock = false, tocT;
+  const unlock = () => { clearTimeout(tocT); tocT = setTimeout(()=>{ tocLock = false; removeEventListener('scroll', unlock); }, 150); };
+  tb.forEach(b=>b.addEventListener('click',()=>{ const s=document.getElementById('s-'+b.dataset.to); setCur(b.dataset.to); tocLock = true; addEventListener('scroll', unlock, {passive:true}); unlock(); s.scrollIntoView({behavior:reduce?'auto':'smooth'}); const h=s.querySelector('h2'); h.setAttribute('tabindex','-1'); h.focus({preventScroll:true}); }));
   if(tb.length && 'IntersectionObserver' in window){
-    const so = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ const id=e.target.id.slice(2); tb.forEach(b=>b.setAttribute('aria-current', String(b.dataset.to===id))); } }),{rootMargin:'-35% 0px -60% 0px'});
+    const so = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting && !tocLock){ setCur(e.target.id.slice(2)); } }),{rootMargin:'-35% 0px -60% 0px'});
     main.querySelectorAll('.sec').forEach(s=>so.observe(s));
   }
 }
