@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Servicios · Mora Voltés</title>
+<meta name="claude:search" content="Página de servicios de un portfolio de diseño de producto: ofrece auditorías UX de tiendas online, con tres paquetes, pasos de trabajo, preguntas frecuentes y contacto. Estilo editorial en blanco y negro con acento verde lima y bloques celestes, como una landing de consultoría.">
+<meta name="description" content="Auditoría UX de tiendas online. Diagnóstico con hallazgos priorizados y quick wins, hecho por una Senior Product Designer que diseñó checkouts y medios de pago en Frávega y Agrofy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0A0A0A; --lime:#D0FB80; --wine:#941248; --cel:#C8F6F5;
+  --font:"Geist", "Helvetica Neue", Arial, sans-serif;
+  --mono:"Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --gutter:clamp(1rem, 2.4vw, 2rem);
+  --ease:cubic-bezier(.16,1,.3,1);
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:88px}
+body{margin:0;background:#FFFFFF;color:var(--ink);font-family:var(--font);font-size:1.125rem;line-height:1.45;letter-spacing:.002em;font-weight:450;-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--lime);color:var(--ink)}
+h1,h2,h3{margin:0;font-weight:600;line-height:1.04;letter-spacing:-.032em;text-wrap:balance}
+p{margin:0;max-width:62ch;text-wrap:pretty}
+a{color:inherit}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+[tabindex="-1"]:focus{outline:none}
+.skip{position:fixed;left:1rem;top:-5rem;z-index:200;background:var(--ink);color:#fff;padding:.75rem 1rem;text-decoration:none}
+.skip:focus{top:1rem}
+.mono{font-family:var(--mono);font-size:.875rem;letter-spacing:0;line-height:1.4}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Zonas, igual que en el inicio */
+.zone{--zbg:#FFFFFF;--zfg:var(--ink);--zmuted:#6B6B6B;--zrule:#E2E2E0;background:var(--zbg);color:var(--zfg)}
+
+/* Barra superior: logo chico (el estado "acoplado" del nombre del inicio) y menú */
+.bar{position:fixed;left:0;right:0;top:0;height:calc(var(--gutter) * 1.8 + 44px);background:#FFFFFF;border-bottom:1px solid #E2E2E0;z-index:89}
+.logo{position:fixed;left:calc(var(--gutter) - .5rem);top:calc(var(--gutter) * .9 - .45rem);z-index:92;padding:.45rem .5rem;background:#FFFFFF;color:var(--ink);text-decoration:none;font-weight:600;font-size:1.0625rem;line-height:.9;letter-spacing:-.03em}
+.logo span{display:block}
+.menu{position:fixed;right:var(--gutter);top:calc(var(--gutter) * .9);z-index:95;display:flex;align-items:center;background:var(--ink);color:#FFFFFF}
+.menu nav{display:flex;overflow:hidden;max-width:0;visibility:hidden;transition:max-width .6s var(--ease),visibility 0s linear .6s}
+.menu.open nav{max-width:520px;visibility:visible;transition:max-width .6s var(--ease),visibility 0s}
+.menu nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 .9rem;color:inherit;text-decoration:none;font-size:.95rem;white-space:nowrap;transition:background-color .25s var(--ease),color .25s var(--ease)}
+.menu nav a:hover,.menu nav a:focus-visible,.menu nav a[aria-current="page"]{background:var(--lime);color:var(--ink)}
+.menu-toggle{width:44px;height:44px;display:grid;place-items:center;background:none;border:0;cursor:pointer;color:inherit}
+.burger{position:relative;width:18px;height:14px;display:block}
+.burger i{position:absolute;left:0;width:18px;height:2px;background:currentColor;transform-origin:0 50%;transition:transform .45s var(--ease),opacity .25s var(--ease)}
+.burger i:nth-child(1){top:0}.burger i:nth-child(2){top:6px}.burger i:nth-child(3){top:12px}
+.menu.open .burger i:nth-child(1){transform:rotate(41.8deg)}
+.menu.open .burger i:nth-child(2){opacity:0;transform:scaleX(.2)}
+.menu.open .burger i:nth-child(3){transform:rotate(-41.8deg)}
+@media (max-width:899px){
+  .menu{flex-direction:column;align-items:stretch;background:none}
+  .menu-toggle{order:-1;align-self:flex-end;background:var(--ink)}
+  .menu nav{flex-direction:column;max-width:none;max-height:0;background:var(--ink);transition:max-height .5s var(--ease),visibility 0s linear .5s}
+  .menu.open nav{max-width:none;max-height:14rem;transition:max-height .5s var(--ease),visibility 0s}
+  .menu nav a{min-height:48px;justify-content:flex-end;padding:0 1rem 0 1.5rem}
+}
+
+/* Enlace con acento lima (mismo componente que el sitio) */
+.acc{display:inline-flex;align-items:center;gap:.45em;min-height:44px;text-decoration:none;color:inherit;border-bottom:2px solid currentColor;justify-self:start;align-self:start}
+.acc-t{position:relative;isolation:isolate;transition:color .35s var(--ease)}
+.acc-t::before{content:"";position:absolute;z-index:-1;left:-.35em;right:.05em;top:-.2em;bottom:.12em;background:var(--lime);clip-path:inset(0 100% 0 0);transition:clip-path .35s var(--ease)}
+.acc-a{display:inline-block;transition:transform .35s var(--ease)}
+.acc:hover .acc-t::before,.acc:focus-visible .acc-t::before{clip-path:inset(0)}
+.acc:hover .acc-t,.acc:focus-visible .acc-t{color:#0A0A0A}
+.acc:hover .a-ne,.acc:focus-visible .a-ne{transform:translate(3px,-3px)}
+.acc:hover .a-dn,.acc:focus-visible .a-dn{transform:translateY(3px)}
+
+/* Botón principal: bloque negro que se vuelve lima */
+.btn{display:inline-flex;align-items:center;gap:.6em;min-height:52px;padding:0 1.25rem;background:var(--ink);color:#FFFFFF;text-decoration:none;font-weight:600;font-size:1.0625rem;letter-spacing:-.01em;transition:background-color .25s var(--ease),color .25s var(--ease)}
+.btn:hover,.btn:focus-visible{background:var(--lime);color:var(--ink)}
+.btn .acc-a{font-weight:400}
+.btn:hover .acc-a,.btn:focus-visible .acc-a{transform:translate(3px,-3px)}
+
+.pending{font-family:var(--mono);font-size:.8125rem;background:#FFF1C2;color:#5A4300;padding:.05rem .4rem;letter-spacing:0;font-weight:450}
+
+/* Revelado al scrollear */
+.rv{transition:transform 1s var(--ease),opacity 1s var(--ease)}
+.js-motion .rv:not(.in){transform:translateY(36px);opacity:.3}
+
+/* ---- Hero ---- */
+.s-hero{padding:calc(var(--gutter) * 1.8 + 44px + clamp(3rem, 8vw, 6rem)) var(--gutter) clamp(3.5rem, 8vw, 6rem)}
+.eyebrow{color:var(--wine)}
+.s-hero{--h1:clamp(2.6rem, 1.3rem + 5.6vw, 7.5rem)}
+.s-hero h1{font-size:var(--h1);line-height:1;letter-spacing:-.045em;margin:1.25rem 0 1.75rem;max-width:15ch}
+.hero-body{display:grid;gap:clamp(2rem, 4vw, 2.75rem);justify-items:start;max-width:calc(var(--h1) * 8.6)}
+.s-hero h1 .mk{background:linear-gradient(var(--lime),var(--lime)) no-repeat 0 80%/100% 66%;padding:0 .06em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.js-motion .s-hero h1 .mk{background-size:0% 66%;transition:background-size 1.1s var(--ease) .35s}
+.js-motion .s-hero h1.in .mk{background-size:100% 66%}
+.lede{font-size:clamp(1.25rem, 1.05rem + .8vw, 1.75rem);line-height:1.25;letter-spacing:-.025em;color:#4A4A48;max-width:none}
+.lede strong{color:var(--ink);font-weight:600}
+.hero-cta{display:grid;gap:.75rem;justify-items:start}
+.hero-cta .note{color:#6B6B6B}
+
+/* ---- Cifras (franja negra, como en los casos) ---- */
+.figures{display:grid;grid-template-columns:1fr;gap:2rem;padding:clamp(3rem, 7vw, 5.5rem) var(--gutter);background:var(--ink)}
+@media (min-width:800px){.figures{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fig-head{grid-column:1 / -1;display:grid;gap:.5rem}
+.fig-head h2{color:#FFFFFF;font-size:clamp(1.6rem, 1.2rem + 1.6vw, 2.75rem);letter-spacing:-.035em;max-width:24ch}
+.fig-head p{color:#A3A3A3}
+.figures-foot a.acc{color:#FFFFFF;font-family:var(--mono);font-size:.9375rem}
+.fig .v{font-size:clamp(3rem, 2rem + 4vw, 6rem);font-weight:300;letter-spacing:-.06em;line-height:1;font-variant-numeric:tabular-nums;color:#FFFFFF}
+.fig.start .v{color:#A3A3A3}
+.fig.hi .v{color:var(--lime)}
+.fig .l{color:#A3A3A3;margin-top:.5rem}
+.figures-foot{grid-column:1 / -1}
+
+/* ---- Secciones ---- */
+.sec{padding:clamp(4rem, 10vw, 7.5rem) var(--gutter);display:grid;gap:clamp(1.75rem, 4vw, 3rem)}
+.sec-head{display:grid;gap:1rem}
+.sec-head .k{color:var(--wine)}
+.sec h2{font-size:clamp(2rem, 1.4rem + 2.4vw, 3.5rem);line-height:1;letter-spacing:-.04em;max-width:22ch}
+.sec-head p{color:#6B6B6B;max-width:46ch}
+.cols{display:grid;gap:2rem 2.5rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.cols > div{display:grid;gap:.4rem;align-content:start}
+.cols h3{font-size:1.25rem;letter-spacing:-.025em;line-height:1.15}
+.cols p{color:var(--zmuted)}
+.say{font-size:clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem);line-height:1.12;letter-spacing:-.03em;font-weight:400;max-width:26ch}
+.say .mk{background:var(--lime);padding:0 .08em .04em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.say em{font-style:normal;font-weight:600}
+
+/* ---- Paquetes ---- */
+.z-plans{--zmuted:#4A4A48}
+.plans{display:grid;gap:1.25rem;grid-template-columns:1fr}
+@media (min-width:1000px){.plans{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}}
+.plan{background:#FFFFFF;border:1px solid var(--ink);padding:clamp(1.5rem, 3vw, 2.25rem);display:grid;gap:1.25rem;align-content:start;grid-template-rows:auto auto auto auto 1fr auto}
+.plan.main{background:var(--ink);color:#FFFFFF;--zmuted:#A3A3A3;--zrule:#333}
+.plan .tagrow{display:flex;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap;color:var(--zmuted)}
+.plan .badge{font-family:var(--mono);font-size:.8125rem;background:var(--lime);color:var(--ink);padding:.1rem .45rem}
+.plan h3{font-size:clamp(1.5rem, 1.1rem + 1vw, 2rem);letter-spacing:-.035em;line-height:1}
+@media (min-width:1000px){.plan h3{white-space:nowrap}}
+.plan .when{font-family:var(--mono);font-size:.875rem;color:var(--zmuted);margin-top:-.5rem}
+.plan .price{display:flex;flex-wrap:wrap;align-items:baseline;gap:.35rem .75rem;border-top:1px solid var(--zrule);padding-top:1rem}
+.plan .price b{font-size:clamp(1.75rem, 1.3rem + 1.4vw, 2.6rem);font-weight:300;letter-spacing:-.05em;line-height:1}
+.plan .price span{color:var(--zmuted)}
+.plan .for{color:var(--zmuted)}
+.plan ul{list-style:none;margin:0;padding:0;display:grid;gap:.55rem;align-content:start}
+.plan li{display:grid;grid-template-columns:1.25rem minmax(0,1fr);gap:.5rem;font-size:1.0625rem;line-height:1.4}
+.plan li::before{content:"";width:.6rem;height:.6rem;margin-top:.45rem;background:currentColor}
+.plan.main li::before{background:var(--lime)}
+.plan .go{font-family:var(--mono);font-size:.9375rem}
+.plans-note{color:#4A4A48;max-width:none}
+@media (min-width:1000px){.plans-note{max-width:calc((100% - 2.5rem) / 3 * 2 + 1.25rem)}}
+
+/* ---- Pasos ---- */
+.steps{list-style:none;margin:0;padding:0;counter-reset:r;display:grid;grid-template-columns:1fr}
+@media (min-width:900px){.steps{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 2rem}}
+.steps li{counter-increment:r;display:grid;gap:.5rem;align-content:start;padding:1.25rem 0;border-top:1px solid var(--ink)}
+.steps li::before{content:"Paso " counter(r);font-family:var(--mono);font-size:.875rem;color:var(--wine)}
+.steps h3{font-size:1.375rem;letter-spacing:-.025em}
+.steps p{color:#6B6B6B}
+.steps .when{font-family:var(--mono);font-size:.8125rem;color:var(--ink)}
+
+/* ---- Entregable ---- */
+.deliv{display:grid;gap:2rem;align-items:start}
+@media (min-width:900px){.deliv{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
+.sec > .eyebrow{margin-bottom:calc(-1 * clamp(1.75rem, 4vw, 3rem) + 1rem)}
+.parts{list-style:none;margin:0;padding:0;counter-reset:r}
+.parts li{counter-increment:r;display:grid;grid-template-columns:3rem minmax(0,1fr);gap:1rem;padding:1.1rem 0;border-top:1px solid var(--ink);font-size:clamp(1.125rem, 1rem + .4vw, 1.375rem);font-weight:600;letter-spacing:-.02em}
+.parts li:last-child{border-bottom:1px solid var(--ink)}
+.parts li::before{content:"0" counter(r);font-family:var(--mono);font-size:.875rem;font-weight:400;color:var(--wine);padding-top:.3rem}
+.parts span{display:block;font-weight:450;font-size:1rem;color:#6B6B6B;letter-spacing:0;margin-top:.25rem}
+
+/* ---- Por qué conmigo ---- */
+.z-why{--zbg:#F2F2F0}
+
+/* ---- Preguntas ---- */
+.faq{border-bottom:1px solid var(--ink)}
+.faq details{border-top:1px solid var(--ink)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;min-height:64px;padding:.75rem 0;font-size:clamp(1.125rem, 1rem + .4vw, 1.375rem);font-weight:600;letter-spacing:-.02em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-weight:300;font-size:1.75rem;line-height:1;transition:transform .4s var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq summary:hover{background:linear-gradient(var(--lime),var(--lime)) no-repeat 0 50%/100% 70%}
+.faq details p{padding:0 0 1.25rem;color:#4A4A48;max-width:60ch}
+
+/* ---- Contacto (igual al pie del sitio) ---- */
+.z-contact{--zbg:#0A0A0A;--zfg:#FFFFFF;--zmuted:#A3A3A3;--zrule:#333333}
+.contact{padding:clamp(4rem, 10vw, 8rem) var(--gutter) clamp(3.5rem, 8vw, 6rem);overflow:hidden}
+.contact .big{font-size:clamp(3.2rem, 11.5vw, 11.5rem);line-height:.86;letter-spacing:-.05em;font-weight:600}
+.contact .sub{color:var(--zmuted);margin-top:1.5rem;max-width:40ch;font-size:clamp(1.125rem, 1rem + .4vw, 1.375rem)}
+.contact .btn{background:var(--lime);color:var(--ink);margin-top:2rem}
+.contact .btn:hover,.contact .btn:focus-visible{background:#FFFFFF}
+.contact ul{list-style:none;padding:0;margin:clamp(3rem, 7vw, 5.5rem) 0 0;display:grid;gap:1.5rem 2rem;grid-template-columns:1fr}
+@media (min-width:900px){.contact ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.contact li{border-top:1px solid var(--zrule);padding-top:.9rem;display:grid;gap:.2rem}
+.contact .k{color:var(--zmuted)}
+.contact a{font-size:1rem}
+
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<div class="bar" aria-hidden="true"></div>
+<a class="logo" href="index.html" aria-label="Mora Voltés, ir al inicio"><span>Mora</span><span>Voltés</span></a>
+
+<div class="menu" id="menu">
+  <nav id="menu-nav" aria-label="Principal">
+    <a href="servicios.html" aria-current="page">Servicios</a>
+    <a href="index.html#proyectos">Casos</a>
+    <a href="index.html#sobre">Sobre mí</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-nav" aria-label="Abrir menú">
+    <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
+  </button>
+</div>
+
+<main id="contenido" tabindex="-1">
+
+  <header class="zone s-hero">
+    <p class="eyebrow mono">Servicios · Auditoría UX de tiendas online</p>
+    <h1 class="rv">Reviso tu tienda online y te digo <span class="mk">qué cambiar para vender más.</span></h1>
+    <div class="hero-body">
+      <p class="lede">Recorro tu tienda como lo haría tu cliente, desde que entra hasta que paga, y te marco <strong>qué frena las compras y por dónde empezar</strong>.</p>
+      <div class="hero-cta">
+        <a class="btn" href="https://wa.me/5491155174843?text=Hola%20Mora%2C%20vi%20tu%20p%C3%A1gina%20de%20servicios%20y%20quiero%20consultar%20por%20una%20auditor%C3%ADa" target="_blank" rel="noopener">Agenda una llamada <span class="acc-a" aria-hidden="true">↗</span></a>
+        <span class="note mono">20 minutos, sin costo</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="figures" aria-labelledby="caso-t">
+    <div class="fig-head">
+      <h2 id="caso-t">Un caso real: la venta online de garantías se multiplicó por 4</h2>
+      <p class="mono">Garantía Premium, Frávega</p>
+    </div>
+    <div class="fig start rv"><div class="v">0,26 %</div><p class="l">venta online de garantías antes del rediseño</p></div>
+    <div class="fig hi rv"><div class="v">1,12 %</div><p class="l">dos meses después de sacar un formulario del carrito</p></div>
+    <p class="figures-foot"><a class="acc" href="index.html#garantia-premium"><span class="acc-t">Ver el caso completo</span><span class="acc-a a-ne" aria-hidden="true">↗</span></a></p>
+  </section>
+
+  <section class="zone sec" aria-labelledby="dolor-t">
+    <div class="sec-head">
+      <span class="k mono">Para quién es</span>
+      <h2 id="dolor-t">Si te pasa alguna de estas cosas, una auditoría te puede ayudar</h2>
+    </div>
+    <div class="cols">
+      <div class="rv"><h3>Entran, pero no compran</h3><p>Tienes visitas y hasta agregan productos al carrito, pero se concretan pocas compras.</p></div>
+      <div class="rv"><h3>Comprar lleva demasiados pasos</h3><p>Formularios largos, registro obligatorio o datos que la persona no entiende para qué se piden.</p></div>
+      <div class="rv"><h3>Envío y pago generan dudas</h3><p>Costos que aparecen al final, opciones de retiro confusas o medios de pago que no inspiran confianza.</p></div>
+      <div class="rv"><h3>No sabes qué arreglar primero</h3><p>Hay una lista larga de ideas y ningún criterio claro para decidir por dónde empezar.</p></div>
+    </div>
+  </section>
+
+  <section class="zone z-plans sec" id="paquetes" aria-labelledby="paquetes-t">
+    <div class="sec-head">
+      <span class="k mono">Paquetes</span>
+      <h2 id="paquetes-t">Tres formas de trabajar juntos</h2>
+      <p>Precio cerrado y fecha de entrega acordada desde el inicio. Sabes qué recibes antes de empezar.</p>
+    </div>
+    <div class="plans">
+      <article class="plan rv">
+        <div class="tagrow mono"><span>Para conocernos</span></div>
+        <h3>Mini diagnóstico</h3>
+        <div class="price"><b>Sin costo</b></div>
+        <p class="when">Entrega en 48 horas</p>
+        <ul>
+          <li>Recorro tu tienda de punta a punta, como un cliente.</li>
+          <li>Te marco los 3 problemas que más ventas te pueden estar costando.</li>
+          <li>Lo recibes en un video de 3 minutos o un PDF de una página.</li>
+        </ul>
+        <a class="acc go" href="#contacto"><span class="acc-t">Pedir mi mini diagnóstico</span><span class="acc-a a-ne" aria-hidden="true">↗</span></a>
+      </article>
+
+      <article class="plan main rv">
+        <div class="tagrow mono"><span class="badge">El más elegido</span></div>
+        <h3>Diagnóstico express</h3>
+        <div class="price"><b>ARS 400.000</b><span>precio cerrado</span></div>
+        <p class="when">Entrega en 5 días hábiles</p>
+        <ul>
+          <li>Análisis heurístico del recorrido de compra: home, listados, ficha de producto, carrito y pago, en desktop y mobile.</li>
+          <li>Entre 10 y 15 hallazgos ordenados por impacto y esfuerzo.</li>
+          <li>5 quick wins que tu equipo puede implementar enseguida.</li>
+          <li>Qué hallazgos conviene validar con usuarios.</li>
+          <li>La métrica a seguir para saber si cada cambio funcionó.</li>
+          <li>Videollamada de 45 minutos para repasar el informe.</li>
+        </ul>
+        <a class="acc go" href="#contacto"><span class="acc-t">Quiero el diagnóstico</span><span class="acc-a a-ne" aria-hidden="true">↗</span></a>
+      </article>
+
+      <article class="plan rv">
+        <div class="tagrow mono"><span>Para resolverlo</span></div>
+        <h3>Diagnóstico + rediseño</h3>
+        <div class="price"><b>Desde ARS 1.500.000</b></div>
+        <p class="when">Entrega en 3 a 4 semanas</p>
+        <ul>
+          <li>Todo lo del Diagnóstico express.</li>
+          <li>Rediseño en Figma de los pasos con más fricción, listo para desarrollo.</li>
+          <li>Prototipo navegable y especificaciones para tu equipo.</li>
+          <li>Si ya hiciste el diagnóstico, se descuenta del total.</li>
+        </ul>
+        <a class="acc go" href="#contacto"><span class="acc-t">Consultar</span><span class="acc-a a-ne" aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+    <p class="plans-note mono">Precios en pesos argentinos, válidos por 30 días. Fuera de Argentina, consulta el valor en dólares. Trabajo con tiendas en Tiendanube, Shopify, WooCommerce, VTEX y desarrollos propios.</p>
+  </section>
+
+  <section class="zone sec" aria-labelledby="pasos-t">
+    <div class="sec-head">
+      <span class="k mono">Cómo trabajo</span>
+      <h2 id="pasos-t">De la llamada al informe en una semana</h2>
+    </div>
+    <ol class="steps">
+      <li class="rv"><span class="when">Día 0</span><h3>Llamada</h3><p>20 minutos para entender tu tienda, tus números y qué te preocupa.</p></li>
+      <li class="rv"><span class="when">Días 1 a 3</span><h3>Auditoría</h3><p>Recorro el flujo de compra completo como lo haría tu cliente, en desktop y mobile, y lo comparo con buenas prácticas y competidores.</p></li>
+      <li class="rv"><span class="when">Días 4 y 5</span><h3>Informe</h3><p>Hallazgos priorizados, con capturas, el porqué de cada uno y qué cambiar.</p></li>
+      <li class="rv"><span class="when">Día 5</span><h3>Devolución</h3><p>Lo repasamos juntos y te llevas un plan claro de qué hacer primero.</p></li>
+    </ol>
+  </section>
+
+  <section class="zone sec" style="padding-top:0" aria-labelledby="entrega-t">
+    <span class="k mono eyebrow">Qué recibes</span>
+    <div class="deliv">
+      <div class="sec-head">
+        <h2 id="entrega-t">Un informe que tu equipo puede usar al día siguiente</h2>
+        <p>Cada hallazgo dice dónde está el problema, por qué puede estar frenando la compra, qué tan grave es y qué cambiar. También te marco cuáles conviene validar con tus clientes antes de invertir en cambios grandes.</p>
+      </div>
+      <ol class="parts rv" aria-label="Qué incluye cada hallazgo">
+        <li><div>Dónde está el problema<span>Con captura de la pantalla y el paso exacto del recorrido.</span></div></li>
+        <li><div>Por qué puede estar frenando la compra<span>Según buenas prácticas de usabilidad y, si los tienes, tus datos de analítica.</span></div></li>
+        <li><div>Qué tan grave es<span>Priorizado por impacto en las ventas y esfuerzo para resolverlo.</span></div></li>
+        <li><div>Qué cambiar<span>Una recomendación concreta que tu equipo puede llevar a cabo.</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="zone z-why sec" aria-labelledby="por-que-t">
+    <div class="sec-head">
+      <span class="k mono">Por qué conmigo</span>
+      <h2 id="por-que-t">Diseñé tiendas online desde adentro, no solo las audito</h2>
+    </div>
+    <div class="cols">
+      <div class="rv"><h3>Experiencia donde se define la venta</h3><p>Trabajé en el equipo de Checkout de Frávega y en Payments de Agrofy: carrito, envíos, retiro en sucursal, garantías y medios de pago.</p></div>
+      <div class="rv"><h3>Mirada de producto</h3><p>Priorizo con criterio de negocio y lo que tu equipo puede implementar, no con una lista de deseos.</p></div>
+      <div class="rv"><h3>Conozco el contexto regional</h3><p>Cuotas, medios de pago locales, retiro en sucursal y la desconfianza típica de comprar online en Latinoamérica.</p></div>
+      <div class="rv"><h3>Más de 15 años en diseño</h3><p>Ocho de ellos al frente de mi propio estudio, con clientes como Walmart y Banco Supervielle.</p></div>
+    </div>
+  </section>
+
+  <section class="zone sec" aria-labelledby="faq-t">
+    <div class="sec-head">
+      <span class="k mono">Preguntas frecuentes</span>
+      <h2 id="faq-t">Lo que suelen preguntarme</h2>
+    </div>
+    <div class="faq">
+      <details><summary>¿Necesito darte acceso a mi tienda?</summary><p>No para el mini diagnóstico ni para el Diagnóstico express: reviso el flujo como lo vive tu cliente. Si tienes datos de analítica, como Google Analytics o Hotjar, sumarlos mejora la priorización.</p></details>
+      <details><summary>¿Con qué plataformas trabajas?</summary><p>Tiendanube, Shopify, WooCommerce, VTEX y desarrollos propios. Los hallazgos se adaptan a lo que tu plataforma permite cambiar.</p></details>
+      <details><summary>¿Implementas los cambios?</summary><p>En los diagnósticos te entrego qué cambiar y por qué, para que tu equipo lo aplique. En Diagnóstico + rediseño, además, te entrego las pantallas diseñadas y las indicaciones para que tu desarrollador sepa exactamente qué hacer. En cualquier caso, si no tienes quien lo implemente, podemos presupuestar el desarrollo aparte.</p></details>
+      <details><summary>¿Cómo se paga?</summary><p>50 % al empezar y 50 % contra entrega, por transferencia. Los precios están en pesos argentinos; si tu tienda está en otro país, te paso el valor en dólares.</p></details>
+      <details><summary>¿Puedo empezar por el mini diagnóstico?</summary><p>Sí, es la forma recomendada. Si después quieres el diagnóstico completo, ya conozco tu tienda y arrancamos más rápido.</p></details>
+    </div>
+  </section>
+
+</main>
+
+<footer class="contact zone z-contact" id="contacto" aria-labelledby="contact-title" tabindex="-1">
+  <h2 class="big" id="contact-title">Hablemos</h2>
+  <p class="sub">Cuéntame qué tienda tienes y qué te preocupa. Te respondo en menos de 24 horas hábiles.</p>
+  <a class="btn" href="https://wa.me/5491155174843?text=Hola%20Mora%2C%20vi%20tu%20p%C3%A1gina%20de%20servicios%20y%20quiero%20consultar%20por%20una%20auditor%C3%ADa" target="_blank" rel="noopener">Agenda una llamada <span class="acc-a" aria-hidden="true">↗</span></a>
+  <ul>
+    <li><span class="k mono">Mail</span><a class="acc" href="mailto:moravoltes@gmail.com"><span class="acc-t">moravoltes@gmail.com</span><span class="acc-a a-ne" aria-hidden="true">↗</span></a></li>
+    <li><span class="k mono">LinkedIn</span><a class="acc" href="https://www.linkedin.com/in/mora-voltes/" target="_blank" rel="noopener"><span class="acc-t">linkedin.com/in/mora-voltes</span><span class="acc-a a-ne" aria-hidden="true">↗</span><span class="vh"> (se abre en otra pestaña)</span></a></li>
+    <li><span class="k mono">WhatsApp</span><a class="acc" href="https://wa.me/5491155174843?text=Hola%20Mora%2C%20vi%20tu%20p%C3%A1gina%20de%20servicios%20y%20quiero%20consultar%20por%20una%20auditor%C3%ADa" target="_blank" rel="noopener"><span class="acc-t">Escríbeme por WhatsApp</span><span class="acc-a a-ne" aria-hidden="true">↗</span><span class="vh"> (se abre en otra pestaña)</span></a></li>
+  </ul>
+</footer>
+
+<script>
+{
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduce) document.documentElement.classList.add('js-motion');
+  const els = document.querySelectorAll('.rv');
+  if(reduce || !('IntersectionObserver' in window)) els.forEach(e=>e.classList.add('in'));
+  else {
+    const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }),{rootMargin:'0px 0px -8% 0px'});
+    els.forEach(e=>io.observe(e));
+  }
+  const menu = document.getElementById('menu'), mt = menu.querySelector('.menu-toggle');
+  const close = ()=>{ menu.classList.remove('open'); mt.setAttribute('aria-expanded','false'); mt.setAttribute('aria-label','Abrir menú'); };
+  mt.addEventListener('click',()=>{ const o = menu.classList.toggle('open'); mt.setAttribute('aria-expanded',String(o)); mt.setAttribute('aria-label', o?'Cerrar menú':'Abrir menú'); if(o) menu.querySelector('nav a').focus(); });
+  menu.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',close));
+  addEventListener('keydown',e=>{ if(e.key==='Escape' && menu.classList.contains('open')){ close(); mt.focus(); } });
+}
+</script>
+</body>
+</html>
