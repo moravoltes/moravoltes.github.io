@@ -74,7 +74,7 @@ button{font:inherit;color:inherit}
 /* ---- Menú + ---- */
 .menu{position:fixed;right:var(--gutter);top:calc(var(--gutter) * .9);z-index:95;display:flex;align-items:center;background:var(--ink);color:#FFFFFF;transition:background-color .6s}
 .menu nav{display:flex;overflow:hidden;max-width:0;visibility:hidden;transition:max-width .6s var(--ease),visibility 0s linear .6s}
-.menu.open nav{max-width:420px;visibility:visible;transition:max-width .6s var(--ease),visibility 0s}
+.menu.open nav{max-width:520px;visibility:visible;transition:max-width .6s var(--ease),visibility 0s}
 .menu nav a,.menu nav button{display:inline-flex;align-items:center;min-height:44px;padding:0 .9rem;color:inherit;text-decoration:none;font-size:.95rem;white-space:nowrap;background:none;border:0;cursor:pointer}
 .menu nav a,.menu nav button{transition:background-color .25s var(--ease),color .25s var(--ease)}
 .menu nav a:hover,.menu nav button:hover,.menu nav a:active,.menu nav button:active,.menu nav a:focus-visible,.menu nav button:focus-visible{background:#D0FB80;color:#0A0A0A}
@@ -91,7 +91,7 @@ button{font:inherit;color:inherit}
   .menu{flex-direction:column;align-items:stretch;background:none}
   .menu-toggle{order:-1;align-self:flex-end;background:var(--ink)}
   .menu nav{flex-direction:column;max-width:none;max-height:0;background:var(--ink);transition:max-height .5s var(--ease),visibility 0s linear .5s}
-  .menu.open nav{max-width:none;max-height:10rem;transition:max-height .5s var(--ease),visibility 0s}
+  .menu.open nav{max-width:none;max-height:14rem;transition:max-height .5s var(--ease),visibility 0s}
   .menu nav a,.menu nav button{min-height:48px;justify-content:flex-end;padding:0 1rem 0 1.5rem}
 }
 
@@ -431,6 +431,7 @@ figcaption{color:var(--zmuted);margin-top:.75rem;font-size:1rem}
   <nav id="menu-nav" aria-label="Principal">
     <button type="button" data-go="proyectos">Proyectos</button>
     <button type="button" data-go="sobre">Sobre mí</button>
+    <a href="servicios.html">Servicios</a>
     <button type="button" data-go="contacto">Contacto</button>
   </nav>
   <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-nav" aria-label="Abrir menú">
